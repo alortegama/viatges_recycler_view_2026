@@ -1,10 +1,12 @@
 package ad.cfp.viatges
 
 import ad.cfp.viatges.databinding.ActivityMainBinding
+import ad.cfp.viatges.ui.AddViatgeActivity
 import ad.cfp.viatges.ui.DetallViatgeActivity
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -72,6 +74,12 @@ class MainActivity : AppCompatActivity(), ViatgesAdapterActions {
             adapter = viatgesAdapter
             layoutManager = LinearLayoutManager(this@MainActivity)
         }
+        binding.crear.setOnClickListener {
+            val intent = Intent(this, AddViatgeActivity::class.java)
+            val nextId = (viatges.maxOfOrNull { it.id } ?: 0) + 1
+            intent.putExtra("id", nextId)
+            contracte.launch(intent)
+        }
     }
 
     override fun click(viatge: Viatge) {
@@ -103,7 +111,14 @@ class MainActivity : AppCompatActivity(), ViatgesAdapterActions {
 
     }
 
-    override fun add(viatge: Viatge) {
-        TODO("Not yet implemented")
+    val contracte = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { resultat ->
+        if (resultat.resultCode == RESULT_OK) {
+            val viatge = resultat.data!!.extras!!
+                .getParcelable<Viatge>("viatge")!!
+            viatges.add(viatge)
+            viatgesAdapter.notifyItemInserted(viatges.size)
+        }
     }
 }

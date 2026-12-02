@@ -41,10 +41,8 @@ class ViatgesAdapter(
             binding.dataTornada.text = viatge.dataTornada
 
             val color = if (viatge.preferit) R.color.preferit
-                        else R.color.black
+            else R.color.black
             binding.preferit.setIconTintResource(color)
-
-
 
             Glide.with(binding.root.context)
                 .load(viatge.imatge)
@@ -84,7 +82,6 @@ interface ViatgesAdapterActions {
     fun click(viatge: Viatge)
     fun delete(id: Int, pos: Int)
     fun preferit(id: Int, pos: Int)
-    fun add(viatge: Viatge)
 }
 
 

@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">viatges</string>
     <string name="viatge_preu">%1$s €</string>
+    <string name="crear_viatge">Crear Viatge</string>
+    <string name="separador_data"> - </string>
+    <string name="eliminar">Eliminar</string>
 </resources>

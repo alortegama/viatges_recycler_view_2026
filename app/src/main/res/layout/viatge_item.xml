@@ -1,78 +1,119 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="16dp"
-    android:padding="16dp"
-    app:strokeColor="@color/black"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginVertical="8dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="3dp"
+    app:strokeColor="#E0E0E0"
     app:strokeWidth="1dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:padding="12dp">
 
-        <ImageView
+        <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/imatge"
             android:layout_width="100dp"
             android:layout_height="100dp"
-            android:layout_margin="16dp"
+            android:scaleType="centerCrop"
             app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.0"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Medium"
+            tools:src="@tools:sample/backgrounds/scenic" />
 
         <TextView
             android:id="@+id/destinacio"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_margin="16dp"
-            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/black"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/preferit"
             app:layout_constraintStart_toEndOf="@id/imatge"
-            app:layout_constraintTop_toTopOf="@id/imatge" />
+            app:layout_constraintTop_toTopOf="@id/imatge"
+            tools:text="París" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/preferit"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            app:icon="@drawable/star"
+            app:iconTint="@color/black"
+            app:layout_constraintBottom_toBottomOf="@id/destinacio"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/destinacio" />
 
         <TextView
             android:id="@+id/data_sortida"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="16dp"
-            app:layout_constraintEnd_toStartOf="@id/data_tornada"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="4dp"
+            android:textColor="#666666"
+            android:textSize="13sp"
             app:layout_constraintStart_toEndOf="@id/imatge"
-            app:layout_constraintTop_toBottomOf="@id/destinacio" />
+            app:layout_constraintTop_toBottomOf="@id/destinacio"
+            tools:text="2026-11-01" />
 
+        <TextView
+            android:id="@+id/separador_data"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:text="@string/separador_data"
+            android:textColor="#666666"
+            android:textSize="13sp"
+            app:layout_constraintBaseline_toBaselineOf="@id/data_sortida"
+            app:layout_constraintStart_toEndOf="@id/data_sortida" />
 
         <TextView
             android:id="@+id/data_tornada"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_margin="16dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="12dp"
+            android:textColor="#666666"
+            android:textSize="13sp"
+            app:layout_constraintBaseline_toBaselineOf="@id/data_sortida"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/data_sortida"
-            app:layout_constraintTop_toBottomOf="@id/destinacio" />
+            app:layout_constraintStart_toEndOf="@id/separador_data"
+            tools:text="2026-11-05" />
 
         <TextView
             android:id="@+id/preu"
-            android:layout_width="50dp"
-            android:layout_height="wrap_content"
-            android:layout_margin="16dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/data_tornada" />
-
-        <Button
-            android:id="@+id/delete"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Eliminar"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/preu" />
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="8dp"
+            android:textColor="#008040"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@id/imatge"
+            app:layout_constraintTop_toBottomOf="@id/data_sortida"
+            tools:text="450.0 €" />
 
         <com.google.android.material.button.MaterialButton
-            style="@style/Widget.Material3.Button.IconButton"
-            app:icon="@drawable/star"
-            app:iconTint="@color/black"
-            android:id="@+id/preferit"
+            android:id="@+id/delete"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_constraintStart_toStartOf="parent"
+            android:text="@string/eliminar"
+            android:textColor="#D32F2F"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@id/preu" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
